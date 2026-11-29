@@ -1,0 +1,14 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Build a sample book
+        run: python -c "from src import outline, epub; o=outline.build('serving models on cpu','engineers','practical',6,400); ch=[{'title':c.title,'paragraphs':['A paragraph.']} for c in o.chapters]; p=epub.build_epub(o.as_dict(), ch, 'sample.epub'); print(epub.verify(p))"

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>kitab — a topic becomes a real ebook</title>
+<meta name="description" content="Outline a short book, write it chapter by chapter, and download a valid EPUB 3 that opens in Apple Books, Kindle and Calibre." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="bar">
+  <div class="wrap bar-in">
+    <div class="brand">kitab<span>·</span><em>كتاب</em></div>
+    <nav><a href="#studio">Studio</a><a href="#book">Book</a><a href="#truth">Reality check</a>
+      <a class="ghost" href="https://github.com/mahmoudabdalhamid10-alt/kitab">GitHub ↗</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <div class="eyebrow">topic → outline → chapters → epub</div>
+    <h1>A topic becomes<br>a book you can open.</h1>
+    <p class="lede">
+      Most ebook generators give you twelve chapters that repeat each other. kitab fixes the skeleton
+      first: a distinct job for every chapter, a word budget, and the beats it has to cover. Then it
+      writes, paginates, and exports a real EPUB 3 that opens in Apple Books, Kindle and Calibre.
+      The writer on this page is a template engine, clearly labelled; the model path is in the repo.
+    </p>
+  </section>
+
+  <section class="studio" id="studio">
+    <form class="controls" id="form" onsubmit="return false">
+      <label class="field"><span>Topic</span><input id="topic" value="Serving ML models on a CPU budget" maxlength="90" /></label>
+      <label class="field"><span>Who it is for</span><input id="audience" value="backend engineers shipping their first model" maxlength="90" /></label>
+      <div class="row">
+        <label class="field"><span>Chapters <b id="cval">8</b></span><input type="range" id="chapters" min="3" max="10" value="8" /></label>
+        <label class="field"><span>Words each <b id="wval">900</b></span><input type="range" id="words" min="200" max="2000" step="100" value="900" /></label>
+      </div>
+      <label class="field"><span>Voice</span>
+        <select id="tone">
+          <option value="practical" selected>practical, example first</option>
+          <option value="friendly">friendly, second person</option>
+          <option value="academic">precise, hedged</option>
+          <option value="punchy">punchy, numbers first</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button class="btn solid" id="make">Build outline</button>
+        <button class="btn ghost" id="write" disabled>Write chapters</button>
+        <button class="btn gold" id="download" disabled>Download EPUB</button>
+      </div>
+      <div class="stats" id="stats">—</div>
+    </form>
+
+    <div class="outline-panel">
+      <div class="panel-head"><h2>Outline</h2><span class="pill" id="pill">empty</span></div>
+      <ol id="outline" class="outline"><li class="empty">Set a topic and build the outline.</li></ol>
+    </div>
+  </section>
+
+  <section id="book" class="book-sec">
+    <div class="book-head">
+      <h2 class="sec">The book</h2>
+      <div class="pager" id="pager" hidden>
+        <button class="btn tiny" id="prev">←</button>
+        <span class="mono" id="page">1 / 1</span>
+        <button class="btn tiny" id="next">→</button>
+      </div>
+    </div>
+    <div class="page" id="page-view"><div class="page-empty">Write the chapters and the first page appears here, set like the book file.</div></div>
+  </section>
+
+  <section id="truth">
+    <h2 class="sec">Reality check</h2>
+    <div class="two">
+      <div class="card">
+        <h3>Real</h3>
+        <ul>
+          <li>The outline engine: ten distinct chapter jobs, word budgets, per-chapter beats, validated inputs (<code>src/outline.py</code>).</li>
+          <li>The EPUB writer: mimetype stored first, container.xml, OPF spine, nav document, escaped XHTML, no dependencies (<code>src/epub.py</code>).</li>
+          <li>The download on this page is a real EPUB built in your browser: unzip it and the structure is there.</li>
+          <li>The model path: one chat call per chapter with a JSON contract and a word budget (<code>src/llm.py</code>).</li>
+        </ul>
+      </div>
+      <div class="card muted">
+        <h3>Stand-in</h3>
+        <ul>
+          <li>The prose here comes from templates that use the chapter's job and beats. It reads like a structured draft, not like a writer.</li>
+          <li>No model is called and nothing leaves the page.</li>
+          <li>With a key, the same outline goes to the model path and the export is unchanged.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <div>kitab · outline, write, export · EPUB 3</div>
+  <div class="mono">no dependencies · no uploads</div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
